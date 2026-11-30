@@ -1,8 +1,10 @@
+{% extends 'base.html' %}
+
 {% block content %}
 <div class="page-admin">
     <h2>Gerenciamento de Usuários (Painel Admin)</h2>
     <p>Lista total de usuários cadastrados no banco de dados MySQL.</p>
-    
+
     <div class="table-responsive">
         <table class="data-table">
             <thead>
@@ -11,6 +13,7 @@
                     <th>Nome</th>
                     <th>E-mail</th>
                     <th>Tipo</th>
+                    <th>Ações</th>
                 </tr>
             </thead>
             <tbody>
@@ -20,10 +23,116 @@
                     <td>{{ u.nome }}</td>
                     <td>{{ u.email }}</td>
                     <td><span class="badge badge-{{ u.tipo_usuario }}">{{ u.tipo_usuario }}</span></td>
+                    <td>
+                        <button 
+                            title="Apagar usuário" 
+                            type="button" class="btn-apagar" 
+                            data-id="{{ u.id }}" 
+                            data-nome="{{ u.nome }}">
+                                <i class="fa-regular fa-trash-can"></i>
+                        </button>
+                        <button 
+                            title="Editar usuário" 
+                            type="button" 
+                            class="btn-editar" 
+                            data-id="{{ u.id }}" 
+                            data-nome="{{ u.nome }}"
+                            data-email="{{ u.email }}" 
+                            data-tipo="{{ u.tipo_usuario }}">
+                                <i class="fa-regular fa-pen-to-square"></i>
+                        </button>
+                    </td>
                 </tr>
                 {% endfor %}
             </tbody>
         </table>
     </div>
 </div>
+
+<div id="modalEditar" class="modal-closed modal-container">
+    <div class="form-card">
+        <h2>Editar Usuário</h2>
+        <form id="formEditar" method="POST">
+            <div class="form-group">
+                <label for="edit-nome">Nome Completo</label>
+                <input type="text" id="edit-nome" name="nome" required>
+            </div>
+            <div class="form-group">
+                <label for="edit-email">E-mail</label>
+                <input type="email" id="edit-email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="edit-tipo">Tipo de Usuário</label>
+                <select id="edit-tipo" name="tipo_usuario">
+                    <option value="comum">Comum</option>
+                    <option value="admin">Admin</option>
+                </select>
+            </div>
+            <div class="btns-editar">
+                <button type="submit" class="btn">Salvar Alterações</button>
+                <button 
+                    type="button" 
+                    class="btn"
+                    onclick="document.getElementById('modalEditar').classList.replace('modal-opened', 'modal-closed')">
+                        Cancelar
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="modalApagar" class="modal-closed modal-container">
+    <div class="form-card">
+        <h2>Confirmar Exclusão</h2>
+        <p>Tem certeza que deseja apagar o usuário <strong id="delete-nome"></strong>?</p>
+        <form id="formApagar" method="POST">
+            <button type="submit" class="btn btn-danger">Sim, Apagar</button>
+            <button 
+                type="button" 
+                class="btn"
+                onclick="document.getElementById('modalApagar').classList.replace('modal-opened', 'modal-closed')">
+                    Cancelar
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+
+    document.querySelectorAll('.btn-editar').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            abrirModalEditar(btn.dataset.id,
+                btn.dataset.nome,
+                btn.dataset.email,
+                btn.dataset.tipo)
+        })
+    })
+    
+    document.querySelectorAll('.btn-apagar').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            abrirModalApagar(btn.dataset.id, btn.dataset.nome);
+        });
+    });
+
+    function abrirModalEditar(id, nome, email, tipo) {
+        const urlBase = "{{ url_for('admin.editar_usuario', id=0) }}";
+        document.getElementById('formEditar').action = urlBase.replace('0', id);
+
+        document.getElementById('edit-nome').value = nome;
+        document.getElementById('edit-email').value = email;
+
+        const selectTipo = document.getElementById('edit-tipo');
+        selectTipo.value = tipo ? String(tipo).toLowerCase().trim() : '';
+
+        document.getElementById('modalEditar').classList.replace("modal-closed", "modal-opened");
+    }
+
+    function abrirModalApagar(id, nome) {
+        const urlBase = "{{ url_for('admin.apagar_usuario', id=0) }}";
+        document.getElementById('formApagar').action = urlBase.replace('0', id);
+        document.getElementById('delete-nome').textContent = nome;
+
+        document.getElementById('modalApagar').classList.replace("modal-closed", "modal-opened");
+    }
+</script>
 {% endblock %}
