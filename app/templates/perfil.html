@@ -1,15 +1,90 @@
+
 {% extends 'base.html' %}
 
 {% block content %}
+
+{% set is_admin = usuario.tipo_usuario == 'admin' %}
+
 <div class="page-perfil">
-    <div class="profile-card">
-        <h2>Perfil do Usuário</h2>
-        <div class="profile-info">
-            <p><strong>ID:</strong> {{ usuario.id }}</p>
-            <p><strong>Nome:</strong> {{ usuario.nome }}</p>
-            <p><strong>E-mail:</strong> {{ usuario.email }}</p>
-            <p><strong>Tipo de Conta:</strong> <span class="badge">{{ usuario.tipo_usuario }}</span></p>
+
+    <!-- Menu lateral -->
+    <aside class="perfil-sidebar">
+
+        <nav class="perfil-menu">
+
+            <a href="{{ url_for('user.perfil') }}" class="ativo">
+                <i class="fa-solid fa-user"></i>
+                Meu Perfil
+            </a>
+
+            {% if is_admin %}
+
+                <a href="{{ url_for('admin.lista_usuarios') }}">
+                    <i class="fa-solid fa-users"></i>
+                    Gerenciar Usuários
+                </a>
+
+            {% endif %}
+
+            <a href="{{ url_for('user.index') }}">
+                <i class="fa-solid fa-house"></i>
+                Início
+            </a>
+
+            <a href="{{ url_for('auth.logout') }}" class="perfil-sair">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Sair
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <!-- Conteúdo do perfil -->
+    <section class="perfil-conteudo">
+
+        <div class="profile-card">
+
+            <!-- Ícone do usuário -->
+            <div class="perfil-avatar">
+                <i class="fa-solid fa-user"></i>
+            </div>
+
+            <!-- Informações do usuário -->
+            <div class="perfil-dados">
+
+                {% if is_admin %}
+                    <h2>Perfil do Administrador</h2>
+                {% else %}
+                    <h2>Perfil do Usuário</h2>
+                {% endif %}
+
+                <div class="profile-info">
+
+                    <p><strong>ID:</strong> {{ usuario.id }}</p>
+
+                    <p><strong>Nome:</strong> {{ usuario.nome }}</p>
+
+                    <p><strong>E-mail:</strong> {{ usuario.email }}</p>
+
+                    <p>
+                        <strong>Tipo de Conta:</strong>
+
+                        {% if is_admin %}
+                            <span class="badge badge-admin">ADMIN</span>
+                        {% else %}
+                            <span class="badge">USUÁRIO</span>
+                        {% endif %}
+                    </p>
+
+                </div>
+
+            </div>
+
         </div>
-    </div>
+
+    </section>
+
 </div>
+
 {% endblock %}
