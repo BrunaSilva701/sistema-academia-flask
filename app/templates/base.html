@@ -10,9 +10,17 @@
 <body>
     <header class="navbar">
         <div class="nav-container">
-            <a href="{{ url_for('user.index') }}" class="brand">Flask MVC</a>
+            <a href="{{ url_for('user.index') }}" class="brand">
+                {% if request.endpoint == 'user.index' %}<i class="fa-solid fa-dumbbell" aria-hidden="true"></i>{% endif %}
+                Flask MVC
+            </a>
             <nav class="nav-links">
                 <a href="{{ url_for('user.index') }}">Início</a>
+                {% if request.endpoint == 'user.index' %}
+                    <a href="#planos">Planos</a>
+                    <a href="#aulas">Aulas</a>
+                    <a href="#contato">Contato</a>
+                {% endif %}
                 {% if session.get('user_id') %}
                     <a href="{{ url_for('user.perfil') }}">Meu Perfil</a>
                     {% if session.get('user_tipo') == 'admin' %}
@@ -42,7 +50,12 @@
     </main>
 
     <footer class="footer">
-        <p>&copy; 2024 - Guia Prático Flask MVC para Sistemas Web</p>
+        {% if request.endpoint == 'user.index' %}
+            <p><i class="fa-solid fa-dumbbell" aria-hidden="true"></i> Flask MVC</p>
+            <small>&copy; 2024 Flask MVC. Todos os direitos reservados.</small>
+        {% else %}
+            <p>&copy; 2024 - Guia Prático Flask MVC para Sistemas Web</p>
+        {% endif %}
     </footer>
 </body>
 </html>
