@@ -1,23 +1,86 @@
+html
+
 {% extends 'base.html' %}
 
 {% block content %}
 <div class="page-home">
-    <h1>Bem-vindo ao Sistema Flask MVC</h1>
-    <p class="subtitle">Estrutura robusta criada para o aprendizado de arquitetura web no 4º período.</p>
-    
-    <div class="card-grid">
-        <div class="card">
-            <h3>Arquitetura MVC</h3>
-            <p>Separação clara entre modelos de dados, controle de rotas e templates visuais.</p>
+    <section class="home-hero" aria-labelledby="hero-title">
+        <div class="home-hero-content">
+            <p class="eyebrow">Sua melhor versão começa aqui</p>
+            <h1 id="hero-title">Transforme seu corpo, conquiste seus objetivos!</h1>
+            <p>Uma academia completa para todas as fases da sua vida.</p>
+            <a class="home-button" href="#planos">Conheça nossos planos <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </div>
-        <div class="card">
-            <h3>ORM SQLAlchemy</h3>
-            <p>Mapeamento de tabelas relacionais com facilidade e segurança contra SQL Injection.</p>
+        <div class="hero-decoration" aria-hidden="true">
+            <i class="fa-solid fa-dumbbell"></i>
         </div>
-        <div class="card">
-            <h3>Sessões e Autenticação</h3>
-            <p>Controle de rotas protegidas por permissões de usuário simples e avançadas.</p>
+    </section>
+
+    <section class="home-section plans-section" id="planos" aria-labelledby="plans-title">
+        <div class="section-heading">
+            <p class="eyebrow">Escolha o seu ritmo</p>
+            <h2 id="plans-title">Nossos Planos</h2>
         </div>
-    </div>
+        <div class="plans-grid">
+            <article class="plan-card">
+                <i class="fa-solid fa-dumbbell plan-icon" aria-hidden="true"></i>
+                <h3>Plano Mensal</h3>
+                <p>Acesso completo às nossas instalações.</p>
+                <p class="plan-price">R$ 79,90 <span>/mês</span></p>
+                <a class="plan-button" href="{{ url_for('auth.cadastro') }}">Assinar Plano</a>
+            </article>
+            <article class="plan-card plan-featured">
+                <span class="plan-badge">Mais Popular</span>
+                <i class="fa-solid fa-gem plan-icon" aria-hidden="true"></i>
+                <h3>Plano Trimestral</h3>
+                <p>Treine por mais tempo e economize.</p>
+                <p class="plan-price">R$ 199,90 <span>/trim</span></p>
+                <a class="plan-button" href="{{ url_for('auth.cadastro') }}">Assinar Plano</a>
+            </article>
+            <article class="plan-card">
+                <i class="fa-solid fa-crown plan-icon" aria-hidden="true"></i>
+                <h3>Plano Anual</h3>
+                <p>O melhor custo-benefício para você.</p>
+                <p class="plan-price">R$ 699,90 <span>/ano</span></p>
+                <a class="plan-button" href="{{ url_for('auth.cadastro') }}">Assinar Plano</a>
+            </article>
+        </div>
+    </section>
+
+    <section class="home-section classes-section" id="aulas" aria-labelledby="classes-title">
+        <div class="section-heading">
+            <p class="eyebrow">Movimento para todos</p>
+            <h2 id="classes-title">Nossas Aulas</h2>
+        </div>
+        <div class="classes-grid">
+            <article class="class-card"><i class="fa-solid fa-dumbbell" aria-hidden="true"></i><h3>Musculação</h3></article>
+            <article class="class-card"><i class="fa-solid fa-fire" aria-hidden="true"></i><h3>HIIT</h3></article>
+            <article class="class-card"><i class="fa-solid fa-person-running" aria-hidden="true"></i><h3>Funcional</h3></article>
+            <article class="class-card"><i class="fa-solid fa-spa" aria-hidden="true"></i><h3>Yoga</h3></article>
+            <article class="class-card"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i><h3>Pilates</h3></article>
+        </div>
+    </section>
+
+    <section class="home-section contact-section" id="contato" aria-labelledby="contact-title">
+        <div class="contact-copy">
+            <p class="eyebrow">Estamos prontos para te atender</p>
+            <h2 id="contact-title">Fale Conosco</h2>
+            <p>Quer saber mais? Entre em contato com a nossa equipe.</p>
+            <ul class="contact-details">
+                <li><i class="fa-solid fa-tags" aria-hidden="true"></i><span>Informações sobre planos</span></li>
+                <li><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><span>Dúvidas sobre aulas e horários</span></li>
+                <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Visite nossa recepção</span></li>
+            </ul>
+        </div>
+        <form class="contact-form">
+            <label for="contact-name">Nome</label>
+            <input id="contact-name" name="nome" type="text" autocomplete="name" placeholder="Seu nome">
+            <label for="contact-email">E-mail</label>
+            <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="seu@email.com">
+            <label for="contact-message">Mensagem</label>
+            <textarea id="contact-message" name="mensagem" rows="3" placeholder="Como podemos ajudar?"></textarea>
+            <button type="button" class="home-button">Enviar Mensagem</button>
+        </form>
+    </section>
 </div>
 {% endblock %}
