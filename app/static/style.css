@@ -1,13 +1,13 @@
 /* Variables e Global Design Tokens */
 :root {
---primary: #0ea5e9;
---primary-hover: #0284c7;
---bg-main: #f8fafc;
+--primary: #0875D1;
+--primary-hover: #0561AE;
+--bg-main: #F1F5F9;
 --surface: #ffffff;
---text-dark: #0f172a;
+--text-dark: #1E293B;
 --text-muted: #64748b;
---border-color: #e2e8f0;
---danger: #ef4444;
+--border-color: #DCE5EF;
+--danger: #DC2626;
 --success: #22c55e;
 --warning: #f59e0b;
 --radius: 8px;
