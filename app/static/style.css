@@ -444,3 +444,339 @@ td button {
     font-size: 20px;
     cursor: pointer;
 }
+
+/* ==================================
+   PERFIL ADMINISTRADOR E USUÁRIO
+================================== */
+
+body:has(.page-perfil) {
+    background: #edf3fa;
+}
+
+/* Cabeçalho e rodapé */
+
+body:has(.page-perfil) .navbar,
+body:has(.page-perfil) .footer {
+    background: #061b36;
+    color: #ffffff;
+    border: none;
+}
+
+body:has(.page-perfil) .brand,
+body:has(.page-perfil) .nav-links a {
+    color: #ffffff;
+}
+
+body:has(.page-perfil) .nav-links a:hover {
+    color: #58a9ff;
+}
+
+/* Container principal */
+
+.container:has(.page-perfil) {
+    width: 100%;
+    max-width: 1200px;
+}
+
+.page-perfil {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 20px;
+    width: 100%;
+    align-items: stretch;
+}
+
+/* Menu lateral */
+
+.perfil-sidebar {
+    background: #ffffff;
+    padding: 20px 15px;
+    border-radius: 12px;
+    border: 1px solid #e4ebf5;
+    box-shadow: 0 4px 15px rgba(0, 25, 60, 0.08);
+}
+
+.perfil-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.perfil-menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #263d58;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.perfil-menu a:hover {
+    background: #e8f2ff;
+    color: #0865bb;
+}
+
+.perfil-menu a.ativo {
+    background: #0865bb;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.perfil-menu .perfil-sair {
+    color: #d72f46;
+}
+
+/* Área de conteúdo */
+
+.perfil-conteudo {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+}
+
+/* Cartão do perfil */
+
+.page-perfil .profile-card {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    width: 100%;
+    max-width: none;
+    min-height: 260px;
+    padding: 35px;
+    background: #ffffff;
+    border: 1px solid #e1eaf5;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0, 25, 60, 0.08);
+}
+
+/* Ícone do usuário */
+
+.perfil-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100px;
+    height: 100px;
+    min-width: 100px;
+    background: #dcecff;
+    color: #092c55;
+    border-radius: 50%;
+    font-size: 50px;
+}
+
+/* Informações do perfil */
+
+.perfil-dados {
+    min-width: 0;
+}
+
+.perfil-dados h2 {
+    font-size: 23px;
+    color: #092342;
+    margin-bottom: 20px;
+}
+
+.page-perfil .profile-info p {
+    font-size: 15px;
+    color: #25364b;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.page-perfil .profile-info strong {
+    color: #071d38;
+}
+
+/* Identificação da conta */
+
+.page-perfil .badge {
+    background: #e3f1ff;
+    color: #0865bb;
+    padding: 5px 12px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.page-perfil .badge-admin {
+    background: #d8eaff;
+    color: #064e93;
+}
+
+/* Responsividade */
+
+@media (max-width: 768px) {
+
+    .page-perfil {
+        grid-template-columns: 1fr;
+    }
+
+    .page-perfil .profile-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 25px 18px;
+    }
+
+    .perfil-dados h2 {
+        font-size: 21px;
+    }
+
+    .perfil-avatar {
+        width: 85px;
+        height: 85px;
+        min-width: 85px;
+        font-size: 42px;
+    }
+
+    body:has(.page-perfil) .nav-container,
+    body:has(.page-perfil) .nav-links {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+}
+
+/* Ajustes de proporção para desktop */
+
+@media (min-width: 1024px) {
+
+    .container:has(.page-perfil) {
+        max-width: 1400px;
+        margin: 3rem auto;
+    }
+
+    .page-perfil {
+        grid-template-columns: 280px minmax(0, 1fr);
+        gap: 30px;
+    }
+
+    .perfil-sidebar {
+        padding: 30px 20px;
+    }
+
+    .perfil-menu a {
+        padding: 16px;
+        font-size: 17px;
+    }
+
+    .page-perfil .profile-card {
+        min-height: 420px;
+        padding: 50px;
+        gap: 40px;
+    }
+
+    .perfil-avatar {
+        width: 140px;
+        height: 140px;
+        min-width: 140px;
+        font-size: 70px;
+    }
+
+    .perfil-dados h2 {
+        font-size: 30px;
+        margin-bottom: 30px;
+    }
+
+    .page-perfil .profile-info p {
+        font-size: 18px;
+        margin-bottom: 18px;
+    }
+
+    .page-perfil .badge {
+        font-size: 14px;
+        padding: 7px 15px;
+    }
+}
+
+/* Menu lateral compacto no mobile */
+
+@media (max-width: 768px) {
+
+    .container:has(.page-perfil) {
+        padding: 0 10px;
+        margin: 1.5rem auto;
+        box-sizing: border-box;
+    }
+
+    .page-perfil {
+        display: grid;
+        grid-template-columns: 55px minmax(0, 1fr);
+        gap: 10px;
+        align-items: stretch;
+    }
+
+    /* Menu lateral */
+    .perfil-sidebar {
+        order: 0;
+        width: 100%;
+        padding: 8px 5px;
+        box-sizing: border-box;
+    }
+
+    .perfil-menu {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .perfil-menu a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 0;
+        font-size: 0;
+        gap: 0;
+        min-height: 44px;
+    }
+
+    .perfil-menu a i {
+        font-size: 19px;
+    }
+
+    /* Conteúdo do perfil */
+    .perfil-conteudo {
+        order: 1;
+        min-width: 0;
+    }
+
+    .page-perfil .profile-card {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        min-height: 340px;
+        padding: 25px 12px;
+        gap: 20px;
+        box-sizing: border-box;
+    }
+
+    .perfil-avatar {
+        width: 80px;
+        height: 80px;
+        min-width: 80px;
+        font-size: 38px;
+    }
+
+    .perfil-dados {
+        width: 100%;
+    }
+
+    .perfil-dados h2 {
+        font-size: 18px;
+        margin-bottom: 20px;
+    }
+
+    .page-perfil .profile-info p {
+        font-size: 13px;
+        margin-bottom: 14px;
+        overflow-wrap: anywhere;
+    }
+
+    .page-perfil .badge {
+        display: inline-block;
+        font-size: 10px;
+        padding: 5px 8px;
+    }
+}
